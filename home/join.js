@@ -92,6 +92,8 @@
             <details class="oh-help"><summary>UID 在哪裡看</summary>${uidHTML(ids)}</details></div>
           <div class="oh-fld" data-f="email"><label for="f-email">信箱</label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="120" placeholder="name@gmail.com" value="${esc(d.email || "")}"><p class="err">信箱格式不對，再看一次。</p><button type="button" class="fix" data-fix hidden></button>
             <p class="hint">填你之後登入 OX 加密要用的信箱，教材也寄到這裡。</p><div data-google></div></div>
+          <div class="oh-fld" data-f="discord"><label for="f-discord">Discord ID</label><input id="f-discord" name="discord" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="37" placeholder="ox_trader" value="${esc(d.discord || "")}"><p class="err">只能有英文、數字、底線和點，2 到 32 個字。</p>
+            <p class="hint">Discord 使用者名稱（例如 ox_trader）</p></div>
           <div class="oh-fld"><label for="f-line">LINE 名稱<u>選填</u></label><input id="f-line" name="line" type="text" autocomplete="off" maxlength="40" placeholder="進社群後對得到人" value="${esc(d.line || "")}"></div>
           <div class="oh-fld"><label for="f-name">怎麼稱呼你<u>選填</u></label><input id="f-name" name="name" type="text" autocomplete="nickname" maxlength="40" value="${esc(d.name || "")}"></div>
           <div class="oh-fld"><label for="f-en">印在會員卡上的英文名字<u>選填</u></label><input id="f-en" name="en" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="26" placeholder="例：XIAO MING" value="${esc(d.en || "")}"></div>
@@ -110,7 +112,7 @@
       const ts = `${when.getFullYear()}/${String(when.getMonth() + 1).padStart(2, "0")}/${String(when.getDate()).padStart(2, "0")}`;
       return { step: 4, title: "等審核", html: `<div class="oh-done"><h2>收到了</h2><p>${a.name ? esc(a.name) + "，" : ""}這是你的申請卡，可以截圖留著。</p>
         <div class="oh-mycard"><span class="oh-card" data-card>${cardFace({ no: memberNo(a.id), name: a.en || a.name || t.name, since: when.getFullYear() })}</span>
-          <p class="oh-mystate"><span>${esc(e.name || "")} UID ${a.demo && a.uidFull ? esc(a.uidFull) : "•••• " + esc(a.uid4)}　${esc(ts)}</span><b>審核中</b></p></div>
+          <p class="oh-mystate"><span>${esc(e.name || "")} UID ${a.demo && a.uidFull ? esc(a.uidFull) : "•••• " + esc(a.uid4)}${a.discord ? "　Discord " + esc(a.discord) : ""}　${esc(ts)}</span><b>審核中</b></p></div>
         <ul class="oh-conds"><li class="ok"><i>${icon("check")}</i>${esc(D.member.conds[0])}<u>已填 UID</u></li><li><i>2</i>${esc(D.member.conds[1])}<u>系統核對</u></li><li><i>3</i>${esc(D.member.conds[2])}<u>系統核對</u></li></ul>
         ${a.demo ? `<p class="oh-say">我們會到交易所後台核對<small>審核完，24 小時內用 LINE 把進階教材傳給你。</small></p>
         <p class="oh-next">還差最後一步：把這張申請卡截圖，傳到 LINE 官方。我們收到截圖才會開始審核。</p>
@@ -240,9 +242,9 @@
   const TYPO = { "gmial.com": "gmail.com", "gamil.com": "gmail.com", "gmai.com": "gmail.com", "gmail.con": "gmail.com", "gmail.co": "gmail.com", "gmaill.com": "gmail.com", "gnail.com": "gmail.com", "gmail.com.tw": "gmail.com", "hotmial.com": "hotmail.com", "hotmail.con": "hotmail.com", "yaho.com.tw": "yahoo.com.tw", "yahoo.con.tw": "yahoo.com.tw", "yahoo.com.te": "yahoo.com.tw", "icloud.con": "icloud.com", "outlook.con": "outlook.com" };
   const val = n => { const el = $(`[name="${n}"]`, pane); return el ? el.value.trim() : ""; };
   const picked = n => $$(`[data-chips="${n}"] button[aria-pressed="true"]`, pane).map(b => b.dataset.v);
-  const RULE = { uid: v => /^\d{5,20}$/.test(v), email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) && v.length <= 120 };
+  const RULE = { uid: v => /^\d{5,20}$/.test(v), email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) && v.length <= 120, discord: v => /^@?[A-Za-z0-9_.]{2,32}(#\d{4})?$/.test(v) };
   function check(n) { const box = $(`[data-f="${n}"]`, pane), ok = RULE[n](val(n)); box && box.classList.toggle("bad", !ok); return ok; }
-  function draft() { store.set("ox-draft", { uid: val("uid"), email: val("email"), line: val("line"), name: val("name"), en: val("en"), exp: picked("exp")[0] || "", learn: picked("learn") }); }
+  function draft() { store.set("ox-draft", { uid: val("uid"), email: val("email"), discord: val("discord"), line: val("line"), name: val("name"), en: val("en"), exp: picked("exp")[0] || "", learn: picked("learn") }); }
   let opened = 0, credential = "";
   function wireForm(t) {
     const form = $("form", pane); opened = Date.now(); credential = "";
@@ -256,17 +258,18 @@
       if (to) { fix.dataset.fix = m[1] + "@" + to; fix.innerHTML = `你是不是要打 <b>${esc(m[1] + "@" + to)}</b>？點這裡改`; fix.hidden = false; }
     });
     $$('[name="line"],[name="name"]', pane).forEach(i => i.addEventListener("input", draft));
+    const dc = $("#f-discord", pane); dc.addEventListener("input", () => { if ($('[data-f="discord"]', pane).classList.contains("bad")) check("discord"); draft(); }); dc.addEventListener("blur", () => dc.value && check("discord"));
     // 英文名字：打的時候就轉大寫、只留英文字母和空白（後台也會再清一次）
     const en = $("#f-en"); en && en.addEventListener("input", () => { const v = cleanEn(en.value, true); if (v !== en.value) en.value = v; draft(); });
     $('[name="agree"]', pane).addEventListener("change", e => $('[data-f="agree"]', pane).classList.toggle("bad", !e.target.checked));
     googleFill(em);
     form.addEventListener("submit", async e => {
       e.preventDefault();
-      const okU = check("uid"), okE = check("email"), ag = $('[name="agree"]', pane).checked;
+      const okU = check("uid"), okE = check("email"), okD = check("discord"), ag = $('[name="agree"]', pane).checked;
       $('[data-f="agree"]', pane).classList.toggle("bad", !ag);
-      if (!okU || !okE || !ag) { const bad = $(".bad", pane); bad && bad.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }); SND.tick(300, .07); return; }
+      if (!okU || !okE || !okD || !ag) { const bad = $(".bad", pane); bad && bad.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" }); SND.tick(300, .07); return; }
       const btn = $('button[type="submit"]', form), ids = exNames(t), ex = ids.includes(sel.exchange) ? sel.exchange : ids[0];
-      const data = { v: 1, teacher: t.id, picked: sel.picked || t.id, exchange: ex, uid: val("uid"), email: val("email").toLowerCase(), line: val("line"), name: val("name"), en: cleanEn(val("en")), exp: picked("exp")[0] || "", learn: picked("learn"), agree: true, credential, hp: val("ox-extra"), ms: 0, page: location.origin + location.pathname, ua: navigator.userAgent.slice(0, 200) };
+      const data = { v: 1, teacher: t.id, picked: sel.picked || t.id, exchange: ex, uid: val("uid"), email: val("email").toLowerCase(), discord: val("discord").replace(/^@/, "").toLowerCase(), line: val("line"), name: val("name"), en: cleanEn(val("en")), exp: picked("exp")[0] || "", learn: picked("learn"), agree: true, credential, hp: val("ox-extra"), ms: 0, page: location.origin + location.pathname, ua: navigator.userAgent.slice(0, 200) };
       btn.disabled = true; btn.classList.add("oh-sending"); btn.innerHTML = `送出中${icon("spin")}`;
       // 後台把開不到 2.5 秒就送出的當成機器人，會回成功但不存。草稿自動帶回來的人可能按得很快，這裡等滿 3 秒再送
       const early = 3000 - (Date.now() - opened); if (D.api && early > 0) await wait(early);
@@ -276,7 +279,7 @@
       // 後台把這一筆當成機器人時會回成功，但編號流水號是 9 開頭，其實沒有存。多半是自動填入工具填了藏起來的那一格：清掉，請他再按一次
       if (res && res.ok && /-9\d{3}$/.test(res.id || "")) { const hp = $('[name="ox-extra"]', pane); if (hp) hp.value = ""; res = { ok: false, msg: "這一筆沒有送成功，請再按一次送出。" }; }
       if (!res || !res.ok) { btn.disabled = false; btn.classList.remove("oh-sending"); btn.innerHTML = `送出${icon("arrow")}`; say((res && res.msg) || "送不出去，等一下再試一次。", 3600); SND.tick(300, .07); return; }
-      store.set("ox-apply", { id: res.id || "", teacher: t.id, exchange: ex, uid4: data.uid.slice(-4), uidFull: res.demo ? data.uid : "", name: data.name, en: data.en, at: Date.now(), demo: !!res.demo, dup: !!res.dup }, true);
+      store.set("ox-apply", { id: res.id || "", teacher: t.id, exchange: ex, uid4: data.uid.slice(-4), uidFull: res.demo ? data.uid : "", discord: data.discord, name: data.name, en: data.en, at: Date.now(), demo: !!res.demo, dup: !!res.dup }, true);
       store.set("ox-draft", null);
       fx().burst && fx().burst();
       go("#join/done", true);
