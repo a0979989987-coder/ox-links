@@ -120,6 +120,11 @@ body.sucking .oh-hero .oh-card { --press: 1.04; box-shadow: inset 0 1px 0 rgba(2
 .oh-line small { display: block; margin-top: 3px; font: 400 11.5px/1.3 var(--font); color: rgba(240, 237, 229, .7); white-space: nowrap; }
 .oh-light .oh-line { background: #fff; box-shadow: 0 10px 26px rgba(80, 60, 20, .1), inset 0 1px 0 #fff; }
 .oh-light .oh-line small { color: var(--muted); }
+/* 7 天交易訓練那條：橫跨兩格、白底黑字 */
+.oh-line.oh-7 { grid-column: 1 / -1; background: #fff; color: #121417; border-color: transparent; }
+.oh-line.oh-7 small { color: #4b4f57; white-space: normal; }
+.oh-light .oh-line.oh-7 { background: #121417; color: #fff; }
+.oh-light .oh-line.oh-7 small { color: rgba(255, 255, 255, .7); }
 
 .oh-hint { margin-top: auto; padding: 12px 20px 4px; display: flex; flex-direction: column; align-items: center; gap: 2px; font: 400 11.5px/1 var(--font); letter-spacing: .34em; text-indent: .34em; color: rgba(240, 237, 229, .62); }
 .oh-hint svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; animation: oh-nudge 2.4s ease-in-out infinite; }

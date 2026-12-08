@@ -134,7 +134,7 @@
   const linesHTML = () => [["official", lineIcon()], ["community", chatIcon]].map(([k, ic]) => {
     const l = D.line[k];
     return `<a class="oh-line" href="${esc(l.url)}" target="_blank" rel="noopener"><i>${ic}</i><span><b>${esc(l.title)}</b><small>${esc(l.desc)}</small></span></a>`;
-  }).join("");
+  }).join("") + (D.line.training ? `<a class="oh-line oh-7" href="${esc(D.line.training.url)}" target="_blank" rel="noopener"><i>${lineIcon()}</i><span><b>${esc(D.line.training.title)}</b><small>${esc(D.line.training.desc)}</small></span></a>` : "");
   const lines = $("[data-lines]"); if (lines) lines.innerHTML = linesHTML();
 
   // ---------- 第二頁：五張老師卡（大小一樣，各自的風格） ----------

@@ -17,6 +17,8 @@ window.OXH = {
 
   line: {
     official: { title: "LINE 官方", desc: "加好友領免費教材", url: "https://lin.ee/pSdJA49" },
+    // 7 天交易訓練（12/14 開始）：第一頁和最後一頁的 LINE 兩格下面多一條；活動結束後刪掉這一行就消失
+    training: { title: "7 天交易訓練・12/14 開始", desc: "OX 會員限定。註冊好，到 LINE 官方打「7天」報名", url: "https://lin.ee/pSdJA49" },
     community: { title: "LINE 社群", desc: "進來一起聊盤", url: "https://line.me/ti/g2/FXj0yahd04U4JecSoC4uPInXiqhLulqdCl54Ag?utm_source=invitation&utm_medium=link_copy&utm_campaign=default" }
   },
 
