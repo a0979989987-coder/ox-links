@@ -30,7 +30,7 @@
     <div class="lu-h lu-first rv"><b>Free</b><i>tonight</i><small>LINE 官方</small></div>
     <a data-line="official" class="lu-sign rv" href="${esc(D.lineOfficial.url)}"><span class="script">open</span><span class="neon">免費教材</span>
       <span class="sub">${esc(D.lineOfficial.desc)}</span><span class="go">${icon("line")}${esc(D.lineOfficial.button)}</span></a>
-    <a data-line="community" class="lu-comm rv" href="${esc(D.lineCommunity.url)}">${icon("chat")}<span><b>${esc(D.lineCommunity.title)}</b><small>LINE 社群</small></span><em>JOIN</em></a>
+    <a data-line="community" class="lu-comm rv" href="${esc(D.lineCommunity.url)}">${icon("chat")}<span><b>${esc(D.lineCommunity.title)}</b><small>LINE 社群</small></span><em>JOIN</em></a>${OX.train()}
 
     <div class="lu-h rv"><b>Links</b><i>polaroids</i><small>往左滑</small></div>
     <div class="lu-rail">${pols.map((p, i) => `<a class="lu-pol rv" data-d="${Math.min(i, 3) * .08}" href="${esc(p.url)}" style="--c:${p.c}">

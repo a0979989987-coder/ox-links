@@ -33,7 +33,7 @@
     <a data-line="official" class="jg-chest rv" href="${esc(D.lineOfficial.url)}"><div class="in">
       <div class="top">${chest}<span><b>免費教材</b><small>${esc(D.lineOfficial.desc)}</small></span></div>
       <span class="go">${esc(D.lineOfficial.button)}${icon("arrow")}</span></div></a>
-    <a data-line="community" class="jg-bubble rv" href="${esc(D.lineCommunity.url)}">${icon("chat")}<span><b>${esc(D.lineCommunity.title)}</b><small>LINE 社群 · 多人連線</small></span><em>加入</em></a>
+    <a data-line="community" class="jg-bubble rv" href="${esc(D.lineCommunity.url)}">${icon("chat")}<span><b>${esc(D.lineCommunity.title)}</b><small>LINE 社群 · 多人連線</small></span><em>加入</em></a>${OX.train()}
 
     <h2 class="jg-h rv">追蹤我</h2>
     <nav class="jg-soc rv">${socials(P).map(s => `<a class="${s.k}" href="${esc(s.url)}" aria-label="${s.label}"><span>${icon(s.k)}</span><b>${s.k === "yt" ? "YouTube" : s.label}</b></a>`).join("")}</nav>

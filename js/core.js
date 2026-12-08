@@ -96,8 +96,13 @@
     const io = new IntersectionObserver(es => { es.forEach(e => vis.set(e.target, e.target.dataset.line === "official" ? e.intersectionRatio >= .55 : e.isIntersecting)); upd(); }, { threshold: [0, .55, 1] });
     els.forEach(e => { vis.set(e, true); io.observe(e); });
   }
+  /* 7 天交易訓練小卡（OX 黑白，四頁共用；data.js 沒有 training 就不顯示） */
+  function train() {
+    const T = D.training; if (!T) return "";
+    return `<a class="ox7 rv" href="${esc(T.url)}"><span class="ox7-tag">${esc(T.tag)}</span><b>${esc(T.title)}</b><small>${esc(T.desc)}</small><small>${esc(T.days)}</small><em>${esc(T.button)}</em></a>`;
+  }
   const raf = fn => { let on = false; return (...a) => { if (on) return; on = true; requestAnimationFrame(() => { on = false; fn(...a); }); }; };
 
-  window.OX = { D, V, P, B, ROOT, reduce, esc, asset, icon, socials, SND, toolbar, say, reveal, start, finalize, raf, dock,
+  window.OX = { D, V, P, B, ROOT, reduce, esc, asset, icon, socials, SND, toolbar, say, reveal, start, finalize, raf, dock, train,
     videos: id => (V.channels[id] && V.channels[id].videos) || [], fetchedAt: V.fetchedAt };
 })();

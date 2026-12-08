@@ -30,7 +30,7 @@
           <span class="go"><span>${esc(D.lineOfficial.button)}</span>${icon("arrow")}</span>
         </div>
       </a>
-      <a data-line="community" class="sh-room rv" href="${esc(D.lineCommunity.url)}">${icon("chat")}<span><b>${esc(D.lineCommunity.title)}</b><small>LINE 社群 · JOIN THE ROOM</small></span><em>加入</em></a>
+      <a data-line="community" class="sh-room rv" href="${esc(D.lineCommunity.url)}">${icon("chat")}<span><b>${esc(D.lineCommunity.title)}</b><small>LINE 社群 · JOIN THE ROOM</small></span><em>加入</em></a>${OX.train()}
     </section>
 
     <div class="sh-tick" aria-hidden="true"><div>${[...terms, ...terms].map(t => `<span>${t}</span>`).join("")}</div></div>

@@ -38,7 +38,7 @@
       <div class="top">${icon("line", "lg")}<small>LINE OFFICIAL · INVITATION</small></div>
       <h3>免費教材</h3><p>${esc(D.lineOfficial.desc)}</p>
       <span class="go">${esc(D.lineOfficial.button)}${icon("arrow")}</span></div></a>
-    <a data-line="community" class="ch-row ch-comm rv" href="${esc(D.lineCommunity.url)}">${icon("chat", "ico")}<span><b>${esc(D.lineCommunity.title)}</b><small>LINE COMMUNITY</small></span>${icon("arrow")}</a>
+    <a data-line="community" class="ch-row ch-comm rv" href="${esc(D.lineCommunity.url)}">${icon("chat", "ico")}<span><b>${esc(D.lineCommunity.title)}</b><small>LINE COMMUNITY</small></span>${icon("arrow")}</a>${OX.train()}
   </div>
 
   <div class="ch-tick" aria-hidden="true"><div>${[...terms, ...terms].map(t => `<span>${t}</span><i>◆</i>`).join("")}</div></div>

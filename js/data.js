@@ -36,6 +36,17 @@ window.OX_DATA = {
     url: "https://line.me/ti/g2/FXj0yahd04U4JecSoC4uPInXiqhLulqdCl54Ag"
   },
 
+  // 7 天交易訓練（12/14 開始）：四個人的頁面都在 LINE 社群下面放一張小卡，點了加 LINE 官方、打「7天」報名
+  // 不講保證賺、不放績效；活動結束後把整段刪掉，卡片就會消失
+  training: {
+    tag: "12/14 開始",
+    title: "7 天交易訓練",
+    desc: "4 場 Discord 直播＋3 天練習題 · OX 會員限定",
+    days: "直播 12/14・16・18・20 晚上 8 點",
+    button: "加 LINE 官方，打「7天」報名",
+    url: "https://lin.ee/pSdJA49"
+  },
+
   // OX 工具（照原站保留）
   tools: [
     { label: "OX 台股", icon: "i-candle", url: "https://oxpattern.com" },
