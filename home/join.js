@@ -136,6 +136,12 @@
   };
 
   // ---------- 網址 ↔ 頁面 ----------
+  // 12/11 這頁的註冊表單沒接後台（送出只是假成功、資料會不見）→ 註冊一律轉到真的會員頁（綁 UID＋連結 Discord）；老師專屬連結帶 ?t=老師
+  function toMember(hash) {
+    const p = String(hash || "").replace(/^#/, "").split("/");
+    const t = p[0] === "join" && joiners.find(x => x.id === p[1]);
+    location.href = "https://oxtrading.app/member/" + (t ? "?t=" + encodeURIComponent(t.id) : "");
+  }
   function parse(hash) {
     const p = String(hash || "").replace(/^#/, "").split("/");
     if (p[0] === "guide" || p[0] === "faq") return { page: p[0] };
@@ -171,6 +177,7 @@
   // ---------- 開、關 ----------
   let busy = false;
   async function open(what, cardEl) {
+    if (what !== "guide" && what !== "faq") { toMember(location.hash); return; }
     if (busy) return;
     const hash = what === "guide" || what === "faq" ? "#" + what : store.get("ox-apply", true) ? "#join/done" : "#join";
     if (B.classList.contains("flow-open")) { go(hash); return; }
@@ -311,8 +318,9 @@
     gsi.addEventListener("load", ready);
   }
 
-  // 直接開在某一步的網址（老師的專屬連結、重新整理）
-  if (parse(location.hash)) { B.classList.add("flow-open"); flow.classList.add("on"); flow.setAttribute("aria-hidden", "false"); render(parse(location.hash)); addEventListener("load", () => fx().pause && fx().pause(true)); }
+  // 直接開在某一步的網址（老師的專屬連結、重新整理）：註冊相關的一律轉到會員頁
+  if (/^#join/.test(location.hash)) toMember(location.hash);
+  else if (parse(location.hash)) { B.classList.add("flow-open"); flow.classList.add("on"); flow.setAttribute("aria-hidden", "false"); render(parse(location.hash)); addEventListener("load", () => fx().pause && fx().pause(true)); }
 
   window.OXJOIN = { open, close, go };
 })();
